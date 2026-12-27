@@ -51,6 +51,8 @@ jobtrack/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
+├── docs/
+│   └── CODE0_LOG.md
 ├── .gitignore
 └── README.md
 ```
@@ -161,4 +163,4 @@ Add screenshots to a `docs/screenshots/` folder and link them here before final 
 
 ## Code0 Usage Documentation
 
-Document 3–5 genuine development interactions performed with the Code0 VS Code extension (`frigga.code0`) here, including the prompt, Code0's suggestion, independent verification, and final outcome.
+Three real development review activities performed with the **CodeZero (`frigga.code0`)** VS Code extension—including prompts, Code0 suggestions, independent verification results, and final outcomes—are documented in [`docs/CODE0_LOG.md`](docs/CODE0_LOG.md).

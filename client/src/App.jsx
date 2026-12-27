@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Menu,
   RefreshCw,
@@ -60,20 +60,30 @@ function App() {
     return () => clearTimeout(timer);
   }, [toast]);
 
+  const latestRequestRef = useRef(0);
+
   const loadJobs = useCallback(async ({ search, status, signal } = {}) => {
+    const requestId = ++latestRequestRef.current;
     setLoading(true);
     setFetchError('');
     try {
       const response = await fetchJobs({ search, status }, signal);
+      if (signal?.aborted || requestId !== latestRequestRef.current) {
+        return;
+      }
       setJobs(response.data || []);
       setStats(response.stats || EMPTY_STATS);
     } catch (error) {
-      if (error.name === 'CanceledError' || error.code === 'ERR_CANCELED') {
+      if (
+        error.name === 'CanceledError' ||
+        error.code === 'ERR_CANCELED' ||
+        requestId !== latestRequestRef.current
+      ) {
         return;
       }
       setFetchError(getApiErrorMessage(error));
     } finally {
-      if (!signal?.aborted) {
+      if (!signal?.aborted && requestId === latestRequestRef.current) {
         setLoading(false);
       }
     }
