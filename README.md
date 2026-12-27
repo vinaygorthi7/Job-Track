@@ -152,15 +152,6 @@ Executed against the live MongoDB Atlas cluster (`db=jobtrack`) on **2026-12-27*
 - [x] Frontend lint (`eslint .`) and production build (`vite build`) pass with 0 errors
 - [ ] Browser UI end-to-end verification (add, edit, delete, and confirm data persists after page refresh)
 
-## Screenshots
 
-Add screenshots to a `docs/screenshots/` folder and link them here before final submission:
-
-- Dashboard view (with sample applications)
-- Add / Edit Application modal
-- Filtered search view
-- Mobile responsive layout
-
-## Code0 Usage Documentation
 
 Three real development review activities performed with the **CodeZero (`frigga.code0`)** VS Code extension—including prompts, Code0 suggestions, independent verification results, and final outcomes—are documented in [`docs/CODE0_LOG.md`](docs/CODE0_LOG.md).
