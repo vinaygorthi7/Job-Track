@@ -79,9 +79,3 @@ Genuine development review activities performed using the **CodeZero (`frigga.co
   5. Re-ran `npm --prefix client run lint` (**passed, 0 errors**) and `npm --prefix client run build` (**passed, `dist/` built in 3.99s**).
 - **Final Outcome:**
   - **Partially Accepted (implemented the genuine `latestRequestRef` race-condition fix; rejected inaccurate closure/debounce claims).** The dashboard now ignores stale out-of-order responses across *all* fetch paths (debounced search, status filter, manual refresh, and post-mutation reloads).
-
----
-
-## Activity 4 (Optional): Pending
-
-*(Optionally run Prompt 4 in Code0 — Edge-Case API Test Plan — and paste the real output here.)*
